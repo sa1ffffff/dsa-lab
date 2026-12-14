@@ -1,0 +1,9 @@
+click (100,150) -> row 0 col 0
+click (420,470) -> row 4 col 4
+click (700,500) outside board, selection stays row 4 col 4
+click (600,193) outside board, selection stays row 4 col 4
+Run at tick 0
+click (600,253) outside board, selection stays row 4 col 4
+Pause at tick 4
+click (600,133) outside board, selection stays row 4 col 4
+Step -> tick 5

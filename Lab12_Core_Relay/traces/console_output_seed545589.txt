@@ -1,0 +1,280 @@
+------------------------------------------------------------
+TASK 1 - BFS route A3 -> E3 (gate starts closed)
+Route: B3 C3 D3 E3
+Runner -> C2: rejected (C2 is a wall), plan = (empty)
+Runner -> out of board: rejected (out of bounds), plan = (empty)
+Runner -> A3 (its own endpoint): ok, moves added = 0
+------------------------------------------------------------
+TASK 4 - successful plan (entered with appendRoute / appendWait)
+  Engineer: B2 -> Wait -> Wait -> A2
+  Scout: B4
+  Runner: B3 -> C3 -> D3 -> E3
+Matches trainingPlan(): yes
+
+Tick 1 | Engineer A2 -> B2 | opens gate
+Tick 1 | Scout A4 -> B4 | switch freezes cart at E4
+Tick 1 | Runner A3 -> B3
+Tick 1 | Cart frozen at E4
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at B2 | Wait
+Tick 2 | Scout at B4 | no commands, stays
+Tick 2 | Runner B3 -> C3
+Tick 2 | Cart frozen at E4
+Tick 2 | gate open | core not collected
+Tick 3 | Engineer at B2 | Wait
+Tick 3 | Scout at B4 | no commands, stays
+Tick 3 | Runner C3 -> D3 | collects core
+Tick 3 | Cart frozen at E4
+Tick 3 | gate open | core carried
+Tick 4 | Engineer B2 -> A2 | gate closes
+Tick 4 | Scout at B4 | no commands, stays
+Tick 4 | Runner D3 -> E3
+Tick 4 | Runner delivers the core | WIN
+Result: DELIVERED on tick 4
+------------------------------------------------------------
+REPAIR - Engineer plan without the two waits
+  Engineer: B2 -> A2
+  Scout: B4
+  Runner: B3 -> C3 -> D3 -> E3
+Prediction: tick 2, Engineer steps back to A2 and the gate closes before the Runner moves,
+            so C3 is blocked and Move C3 stays at the front of the Runner's queue.
+
+Tick 1 | Engineer A2 -> B2 | opens gate
+Tick 1 | Scout A4 -> B4 | switch freezes cart at E4
+Tick 1 | Runner A3 -> B3
+Tick 1 | Cart frozen at E4
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer B2 -> A2 | gate closes
+Tick 2 | Scout at B4 | no commands, stays
+Tick 2 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 2 | Cart frozen at E4
+Tick 2 | gate closed | core not collected
+  >> after tick 2 Runner queue front: C3
+Tick 3 | Engineer at A2 | no commands, stays
+Tick 3 | Scout at B4 | no commands, stays
+Tick 3 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 3 | Cart frozen at E4
+Tick 3 | gate closed | core not collected
+Tick 4 | Engineer at A2 | no commands, stays
+Tick 4 | Scout at B4 | no commands, stays
+Tick 4 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 4 | Cart frozen at E4
+Tick 4 | gate closed | core not collected
+Tick 5 | Engineer at A2 | no commands, stays
+Tick 5 | Scout at B4 | no commands, stays
+Tick 5 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 5 | Cart frozen at E4
+Tick 5 | gate closed | core not collected
+Tick 6 | Engineer at A2 | no commands, stays
+Tick 6 | Scout at B4 | no commands, stays
+Tick 6 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 6 | Cart frozen at E4
+Tick 6 | gate closed | core not collected
+Tick 7 | Engineer at A2 | no commands, stays
+Tick 7 | Scout at B4 | no commands, stays
+Tick 7 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 7 | Cart frozen at E4
+Tick 7 | gate closed | core not collected
+Tick 8 | Engineer at A2 | no commands, stays
+Tick 8 | Scout at B4 | no commands, stays
+Tick 8 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 8 | Cart frozen at E4
+Tick 8 | gate closed | core not collected
+Tick 9 | Engineer at A2 | no commands, stays
+Tick 9 | Scout at B4 | no commands, stays
+Tick 9 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 9 | Cart frozen at E4
+Tick 9 | gate closed | core not collected
+Tick 10 | Engineer at A2 | no commands, stays
+Tick 10 | Scout at B4 | no commands, stays
+Tick 10 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 10 | Cart frozen at E4
+Tick 10 | gate closed | core not collected
+Tick 11 | Engineer at A2 | no commands, stays
+Tick 11 | Scout at B4 | no commands, stays
+Tick 11 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 11 | Cart frozen at E4
+Tick 11 | gate closed | core not collected
+Tick 12 | Engineer at A2 | no commands, stays
+Tick 12 | Scout at B4 | no commands, stays
+Tick 12 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 12 | Cart frozen at E4
+Tick 12 | gate closed | core not collected | deadline passed | FAILED
+Result: FAILED on tick 12
+First blocked tick: 2  (Tick 2 | Runner at B3 | C3 blocked by closed gate | Move retained)
+------------------------------------------------------------
+REPAIR - fewest Engineer waits
+  0 wait(s): B2 -> A2  ->  FAILED (tick 12)
+  1 wait(s): B2 -> Wait -> A2  ->  DELIVERED (tick 4)
+Minimum waits = 1
+
+  Engineer: B2 -> Wait -> A2
+  Scout: B4
+  Runner: B3 -> C3 -> D3 -> E3
+Tick 1 | Engineer A2 -> B2 | opens gate
+Tick 1 | Scout A4 -> B4 | switch freezes cart at E4
+Tick 1 | Runner A3 -> B3
+Tick 1 | Cart frozen at E4
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at B2 | Wait
+Tick 2 | Scout at B4 | no commands, stays
+Tick 2 | Runner B3 -> C3
+Tick 2 | Cart frozen at E4
+Tick 2 | gate open | core not collected
+Tick 3 | Engineer B2 -> A2 | gate closes
+Tick 3 | Scout at B4 | no commands, stays
+Tick 3 | Runner C3 -> D3 | collects core
+Tick 3 | Cart frozen at E4
+Tick 3 | gate closed | core carried
+Tick 4 | Engineer at A2 | no commands, stays
+Tick 4 | Scout at B4 | no commands, stays
+Tick 4 | Runner D3 -> E3
+Tick 4 | Runner delivers the core | WIN
+Result: DELIVERED on tick 4
+------------------------------------------------------------
+ADDITIONAL CHECKS (each starts from the successful plan)
+
+[1] Clear the Scout plan. Expected: cart blocks E3 on tick 4, Runner wins on tick 5
+Tick 1 | Engineer A2 -> B2 | opens gate
+Tick 1 | Scout at A4 | no commands, stays
+Tick 1 | Runner A3 -> B3
+Tick 1 | Cart E4 -> E3
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at B2 | Wait
+Tick 2 | Scout at A4 | no commands, stays
+Tick 2 | Runner B3 -> C3
+Tick 2 | Cart E3 -> E4
+Tick 2 | gate open | core not collected
+Tick 3 | Engineer at B2 | Wait
+Tick 3 | Scout at A4 | no commands, stays
+Tick 3 | Runner C3 -> D3 | collects core
+Tick 3 | Cart E4 -> E3
+Tick 3 | gate open | core carried
+Tick 4 | Engineer B2 -> A2 | gate closes
+Tick 4 | Scout at A4 | no commands, stays
+Tick 4 | Runner at D3 | E3 blocked by cart | Move retained
+Tick 4 | Cart E3 -> E4
+Tick 4 | gate closed | core carried
+Tick 5 | Engineer at A2 | no commands, stays
+Tick 5 | Scout at A4 | no commands, stays
+Tick 5 | Runner D3 -> E3
+Tick 5 | Runner delivers the core | WIN
+Result: DELIVERED on tick 5
+Observed: DELIVERED on tick 5
+
+[2] Delay the Scout by one tick. Expected: cart frozen on E3, no delivery by tick 12
+Tick 1 | Engineer A2 -> B2 | opens gate
+Tick 1 | Scout at A4 | Wait
+Tick 1 | Runner A3 -> B3
+Tick 1 | Cart E4 -> E3
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at B2 | Wait
+Tick 2 | Scout A4 -> B4 | switch freezes cart at E3
+Tick 2 | Runner B3 -> C3
+Tick 2 | Cart frozen at E3
+Tick 2 | gate open | core not collected
+Tick 4 | Runner at D3 | E3 blocked by cart | Move retained
+Tick 12 | gate closed | core carried | deadline passed | FAILED
+Observed: FAILED on tick 12, cart at E3
+
+[3] Append waypoint C2 to the Runner. Expected: rejected, plan unchanged
+appendRoute -> C2 is a wall
+Before: B3 -> C3 -> D3 -> E3
+After:  B3 -> C3 -> D3 -> E3
+Observed: plan intact
+
+[4] Reset and repeat. Expected: identical events and outcome
+Run 1: 19 events, DELIVERED tick 4
+Run 2: 19 events, DELIVERED tick 4
+Observed: identical
+------------------------------------------------------------
+TASK 5/6 - procedural level
+Enter seed: 545589
+First maze from this seed:
+  #######
+  #.....#
+  #####.#
+  #...#.#
+  #.#.#.#
+  #.#...#
+  #######
+Visited rooms = 9, carved passages = 8, floor tiles reachable by BFS = 17
+
+Seed 545589 accepted on attempt 1
+Maze counts: rooms 9, passages 8, floor 17
+    A B C D E F G 
+  1 # # # # # # # 
+  2 # E p S s R # 
+  3 # # # # # . # 
+  4 # . . . # . # 
+  5 # X # . # . # 
+  6 # K # C G . # 
+  7 # # # # # # # 
+  (E/S/R robots, p plate, s switch, G gate, C core, X exit, K cart parking)
+Core unreachable with gate blocked: yes
+Winning replay plan:
+  Engineer: C2
+  Scout: E2
+  Runner: F3 -> F4 -> F5 -> F6 -> E6 -> D6 -> D5 -> D4 -> C4 -> B4 -> B5
+
+Tick 1 | Engineer B2 -> C2 | opens gate
+Tick 1 | Scout D2 -> E2 | switch freezes cart at B6
+Tick 1 | Runner F2 -> F3
+Tick 1 | Cart frozen at B6
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at C2 | no commands, stays
+Tick 2 | Scout at E2 | no commands, stays
+Tick 2 | Runner F3 -> F4
+Tick 2 | Cart frozen at B6
+Tick 2 | gate open | core not collected
+Tick 3 | Engineer at C2 | no commands, stays
+Tick 3 | Scout at E2 | no commands, stays
+Tick 3 | Runner F4 -> F5
+Tick 3 | Cart frozen at B6
+Tick 3 | gate open | core not collected
+Tick 4 | Engineer at C2 | no commands, stays
+Tick 4 | Scout at E2 | no commands, stays
+Tick 4 | Runner F5 -> F6
+Tick 4 | Cart frozen at B6
+Tick 4 | gate open | core not collected
+Tick 5 | Engineer at C2 | no commands, stays
+Tick 5 | Scout at E2 | no commands, stays
+Tick 5 | Runner F6 -> E6
+Tick 5 | Cart frozen at B6
+Tick 5 | gate open | core not collected
+Tick 6 | Engineer at C2 | no commands, stays
+Tick 6 | Scout at E2 | no commands, stays
+Tick 6 | Runner E6 -> D6 | collects core
+Tick 6 | Cart frozen at B6
+Tick 6 | gate open | core carried
+Tick 7 | Engineer at C2 | no commands, stays
+Tick 7 | Scout at E2 | no commands, stays
+Tick 7 | Runner D6 -> D5
+Tick 7 | Cart frozen at B6
+Tick 7 | gate open | core carried
+Tick 8 | Engineer at C2 | no commands, stays
+Tick 8 | Scout at E2 | no commands, stays
+Tick 8 | Runner D5 -> D4
+Tick 8 | Cart frozen at B6
+Tick 8 | gate open | core carried
+Tick 9 | Engineer at C2 | no commands, stays
+Tick 9 | Scout at E2 | no commands, stays
+Tick 9 | Runner D4 -> C4
+Tick 9 | Cart frozen at B6
+Tick 9 | gate open | core carried
+Tick 10 | Engineer at C2 | no commands, stays
+Tick 10 | Scout at E2 | no commands, stays
+Tick 10 | Runner C4 -> B4
+Tick 10 | Cart frozen at B6
+Tick 10 | gate open | core carried
+Tick 11 | Engineer at C2 | no commands, stays
+Tick 11 | Scout at E2 | no commands, stays
+Tick 11 | Runner B4 -> B5
+Tick 11 | Runner delivers the core | WIN
+Result: DELIVERED on tick 11
+------------------------------------------------------------
+Same seed twice:
+Run 1: attempt 1, run 2: attempt 1 -> layouts identical
+Forced rejection:
+ok = false after 100 attempts
+Message: Could not generate a winning board in 100 attempts. Fixed map still available.

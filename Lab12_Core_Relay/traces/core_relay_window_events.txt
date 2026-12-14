@@ -1,0 +1,161 @@
+---- run started on training ----
+Tick 1 | Engineer A2 -> B2 | opens gate
+Tick 1 | Scout A4 -> B4 | switch freezes cart at E4
+Tick 1 | Runner A3 -> B3
+Tick 1 | Cart frozen at E4
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer B2 -> A2 | gate closes
+Tick 2 | Scout at B4 | no commands, stays
+Tick 2 | Runner at B3 | C3 blocked by closed gate | Move retained
+Tick 2 | Cart frozen at E4
+Tick 2 | gate closed | core not collected
+---- reset ----
+---- run started on training ----
+Tick 1 | Engineer A2 -> B2 | opens gate
+Tick 1 | Scout A4 -> B4 | switch freezes cart at E4
+Tick 1 | Runner A3 -> B3
+Tick 1 | Cart frozen at E4
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at B2 | Wait
+Tick 2 | Scout at B4 | no commands, stays
+Tick 2 | Runner B3 -> C3
+Tick 2 | Cart frozen at E4
+Tick 2 | gate open | core not collected
+Tick 3 | Engineer B2 -> A2 | gate closes
+Tick 3 | Scout at B4 | no commands, stays
+Tick 3 | Runner C3 -> D3 | collects core
+Tick 3 | Cart frozen at E4
+Tick 3 | gate closed | core carried
+Tick 4 | Engineer at A2 | no commands, stays
+Tick 4 | Scout at B4 | no commands, stays
+Tick 4 | Runner D3 -> E3
+Tick 4 | Runner delivers the core | WIN
+---- reset ----
+---- run started on training ----
+Tick 1 | Engineer A2 -> B2 | opens gate
+Tick 1 | Scout A4 -> B4 | switch freezes cart at E4
+Tick 1 | Runner A3 -> B3
+Tick 1 | Cart frozen at E4
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at B2 | Wait
+Tick 2 | Scout at B4 | no commands, stays
+Tick 2 | Runner B3 -> C3
+Tick 2 | Cart frozen at E4
+Tick 2 | gate open | core not collected
+Tick 3 | Engineer B2 -> A2 | gate closes
+Tick 3 | Scout at B4 | no commands, stays
+Tick 3 | Runner C3 -> D3 | collects core
+Tick 3 | Cart frozen at E4
+Tick 3 | gate closed | core carried
+Seed 545589 accepted on attempt 1
+---- run started on seed 545589, attempt 1 ----
+Tick 1 | Engineer B2 -> C2 | opens gate
+Tick 1 | Scout D2 -> E2 | switch freezes cart at B6
+Tick 1 | Runner F2 -> F3
+Tick 1 | Cart frozen at B6
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at C2 | no commands, stays
+Tick 2 | Scout at E2 | no commands, stays
+Tick 2 | Runner F3 -> F4
+Tick 2 | Cart frozen at B6
+Tick 2 | gate open | core not collected
+Tick 3 | Engineer at C2 | no commands, stays
+Tick 3 | Scout at E2 | no commands, stays
+Tick 3 | Runner F4 -> F5
+Tick 3 | Cart frozen at B6
+Tick 3 | gate open | core not collected
+Tick 4 | Engineer at C2 | no commands, stays
+Tick 4 | Scout at E2 | no commands, stays
+Tick 4 | Runner F5 -> F6
+Tick 4 | Cart frozen at B6
+Tick 4 | gate open | core not collected
+Tick 5 | Engineer at C2 | no commands, stays
+Tick 5 | Scout at E2 | no commands, stays
+Tick 5 | Runner F6 -> E6
+Tick 5 | Cart frozen at B6
+Tick 5 | gate open | core not collected
+Tick 6 | Engineer at C2 | no commands, stays
+Tick 6 | Scout at E2 | no commands, stays
+Tick 6 | Runner E6 -> D6 | collects core
+Tick 6 | Cart frozen at B6
+Tick 6 | gate open | core carried
+Tick 7 | Engineer at C2 | no commands, stays
+Tick 7 | Scout at E2 | no commands, stays
+Tick 7 | Runner D6 -> D5
+Tick 7 | Cart frozen at B6
+Tick 7 | gate open | core carried
+Tick 8 | Engineer at C2 | no commands, stays
+Tick 8 | Scout at E2 | no commands, stays
+Tick 8 | Runner D5 -> D4
+Tick 8 | Cart frozen at B6
+Tick 8 | gate open | core carried
+Tick 9 | Engineer at C2 | no commands, stays
+Tick 9 | Scout at E2 | no commands, stays
+Tick 9 | Runner D4 -> C4
+Tick 9 | Cart frozen at B6
+Tick 9 | gate open | core carried
+Tick 10 | Engineer at C2 | no commands, stays
+Tick 10 | Scout at E2 | no commands, stays
+Tick 10 | Runner C4 -> B4
+Tick 10 | Cart frozen at B6
+Tick 10 | gate open | core carried
+Tick 11 | Engineer at C2 | no commands, stays
+Tick 11 | Scout at E2 | no commands, stays
+Tick 11 | Runner B4 -> B5
+Tick 11 | Runner delivers the core | WIN
+---- reset ----
+---- run started on seed 545589, attempt 1 ----
+Tick 1 | Engineer B2 -> C2 | opens gate
+Tick 1 | Scout D2 -> E2 | switch freezes cart at B6
+Tick 1 | Runner F2 -> F3
+Tick 1 | Cart frozen at B6
+Tick 1 | gate open | core not collected
+Tick 2 | Engineer at C2 | no commands, stays
+Tick 2 | Scout at E2 | no commands, stays
+Tick 2 | Runner F3 -> F4
+Tick 2 | Cart frozen at B6
+Tick 2 | gate open | core not collected
+Tick 3 | Engineer at C2 | no commands, stays
+Tick 3 | Scout at E2 | no commands, stays
+Tick 3 | Runner F4 -> F5
+Tick 3 | Cart frozen at B6
+Tick 3 | gate open | core not collected
+Tick 4 | Engineer at C2 | no commands, stays
+Tick 4 | Scout at E2 | no commands, stays
+Tick 4 | Runner F5 -> F6
+Tick 4 | Cart frozen at B6
+Tick 4 | gate open | core not collected
+Tick 5 | Engineer at C2 | no commands, stays
+Tick 5 | Scout at E2 | no commands, stays
+Tick 5 | Runner F6 -> E6
+Tick 5 | Cart frozen at B6
+Tick 5 | gate open | core not collected
+Tick 6 | Engineer at C2 | no commands, stays
+Tick 6 | Scout at E2 | no commands, stays
+Tick 6 | Runner E6 -> D6 | collects core
+Tick 6 | Cart frozen at B6
+Tick 6 | gate open | core carried
+Tick 7 | Engineer at C2 | no commands, stays
+Tick 7 | Scout at E2 | no commands, stays
+Tick 7 | Runner D6 -> D5
+Tick 7 | Cart frozen at B6
+Tick 7 | gate open | core carried
+Tick 8 | Engineer at C2 | no commands, stays
+Tick 8 | Scout at E2 | no commands, stays
+Tick 8 | Runner D5 -> D4
+Tick 8 | Cart frozen at B6
+Tick 8 | gate open | core carried
+Tick 9 | Engineer at C2 | no commands, stays
+Tick 9 | Scout at E2 | no commands, stays
+Tick 9 | Runner D4 -> C4
+Tick 9 | Cart frozen at B6
+Tick 9 | gate open | core carried
+Tick 10 | Engineer at C2 | no commands, stays
+Tick 10 | Scout at E2 | no commands, stays
+Tick 10 | Runner C4 -> B4
+Tick 10 | Cart frozen at B6
+Tick 10 | gate open | core carried
+Tick 11 | Engineer at C2 | no commands, stays
+Tick 11 | Scout at E2 | no commands, stays
+Tick 11 | Runner B4 -> B5
+Tick 11 | Runner delivers the core | WIN
